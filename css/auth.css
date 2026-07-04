@@ -1,0 +1,49 @@
+/* Auth pages */
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card { width: 100%; max-width: 400px; }
+.auth-card .logo-line { text-align: center; margin-bottom: 24px; }
+.auth-card .logo-line a { font-size: 22px; font-weight: 700; color: var(--text); text-decoration: none; }
+.auth-card .logo-line a span { color: var(--primary); }
+.auth-card h2 { text-align: center; margin-bottom: 24px; }
+
+.auth-error {
+  display: none;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+.auth-error.show { display: block; }
+
+/* Password strength */
+.strength { display: flex; gap: 4px; margin-top: 8px; }
+.strength span { height: 4px; flex: 1; border-radius: 2px; background: var(--border); transition: background 0.2s ease; }
+.strength.s1 span:nth-child(1) { background: var(--danger); }
+.strength.s2 span:nth-child(-n+2) { background: #F59E0B; }
+.strength.s3 span:nth-child(-n+3) { background: var(--accent); }
+.strength.s4 span { background: var(--accent); }
+.strength-label { font-size: 12px; color: var(--text-2); margin-top: 4px; display: block; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+.social-btns { display: flex; flex-direction: column; gap: 10px; }
+
+.auth-switch { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-2); }
