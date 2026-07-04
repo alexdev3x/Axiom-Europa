@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – ModelHub.eu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <div class="app" id="app">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <span class="logo">Model<span>Hub</span>.eu</span>
+
+      <div class="user-row">
+        <div class="avatar" id="avatar">?</div>
+        <div>
+          <div class="name" id="user-name">–</div>
+          <div class="tier" id="user-tier">Free</div>
+        </div>
+      </div>
+
+      <button class="btn btn-accent" id="new-chat">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Neuer Chat
+      </button>
+
+      <div class="chats">
+        <div class="chats-label">Letzte Chats</div>
+        <div id="chat-list"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a class="side-link" href="settings.html">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Einstellungen
+        </a>
+        <button class="side-link" id="logout">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Abmelden
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" aria-label="Menü">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <select class="model-select" id="model-select" aria-label="Model wählen">
+          <option>Claude 3.5 Sonnet</option>
+          <option>GPT-4 Turbo</option>
+          <option>Gemini 1.5 Pro</option>
+          <option>Mistral Large</option>
+        </select>
+
+        <button class="toggle-btn" id="compare-toggle">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+          <span class="label-text">Comparison Mode</span>
+        </button>
+
+        <span class="spacer"></span>
+
+        <span class="msg-counter" id="msg-counter"></span>
+
+        <button class="icon-btn" title="Conversation-Einstellungen">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <!-- Normal view -->
+        <div class="messages" id="messages"></div>
+
+        <!-- Comparison view -->
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="col-head">
+              <select class="model-select" id="model-a" aria-label="Model A">
+                <option>Claude 3.5 Sonnet</option>
+                <option>GPT-4 Turbo</option>
+                <option>Gemini 1.5 Pro</option>
+                <option>Mistral Large</option>
+              </select>
+            </div>
+            <div class="messages-col" id="messages-a"></div>
+          </div>
+          <div class="compare-col">
+            <div class="col-head">
+              <select class="model-select" id="model-b" aria-label="Model B">
+                <option>Claude 3.5 Sonnet</option>
+                <option selected>GPT-4 Turbo</option>
+                <option>Gemini 1.5 Pro</option>
+                <option>Mistral Large</option>
+              </select>
+            </div>
+            <div class="messages-col" id="messages-b"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-inner">
+          <div class="input-row">
+            <textarea class="prompt-box" id="prompt" rows="1"
+              placeholder="Stelle eine Frage oder gib einen Prompt ein…"></textarea>
+            <button class="send-btn" id="send" aria-label="Senden">
+              <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+          <p class="input-hint">Nutze Shift+Enter für Zeilenumbruch</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upgrade modal -->
+  <div class="modal-backdrop" id="upgrade-modal">
+    <div class="modal">
+      <h2>Du hast dein tägliches Limit erreicht</h2>
+      <p>Pro nutzen für unbegrenzte Messages – alle Models, API-Zugang, nur €9,99/Monat.</p>
+      <div class="flex" style="justify-content:center;">
+        <button class="btn btn-ghost" id="upgrade-close">Später</button>
+        <a class="btn btn-accent" href="settings.html#billing">Upgrade to Pro</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

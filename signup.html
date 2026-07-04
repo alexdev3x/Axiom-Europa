@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrieren – ModelHub.eu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="auth-wrap">
+    <div class="card auth-card">
+      <div class="logo-line"><a href="index.html">Model<span>Hub</span>.eu</a></div>
+      <h2>Konto erstellen</h2>
+
+      <div class="auth-error" id="auth-error"></div>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="email">E-Mail</label>
+          <input class="input" type="email" id="email" placeholder="du@beispiel.de" required>
+        </div>
+        <div class="field">
+          <label for="password">Passwort</label>
+          <input class="input" type="password" id="password" placeholder="Mindestens 8 Zeichen" required>
+          <div class="strength" id="strength"><span></span><span></span><span></span><span></span></div>
+          <span class="strength-label" id="strength-label"></span>
+        </div>
+        <div class="field">
+          <label for="confirm">Passwort bestätigen</label>
+          <input class="input" type="password" id="confirm" required>
+        </div>
+        <div class="field checkbox-row">
+          <input type="checkbox" id="terms">
+          <label for="terms" style="margin:0; font-weight:400;">Ich stimme den Nutzungsbedingungen zu</label>
+        </div>
+        <button type="submit" class="btn btn-accent btn-block">Registrieren</button>
+      </form>
+
+      <div class="divider">oder</div>
+
+      <div class="social-btns">
+        <button type="button" class="btn btn-ghost btn-block">Mit Google anmelden</button>
+        <button type="button" class="btn btn-ghost btn-block">Mit GitHub anmelden</button>
+      </div>
+
+      <p class="auth-switch">Bereits registriert? <a href="login.html">Jetzt anmelden</a></p>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
